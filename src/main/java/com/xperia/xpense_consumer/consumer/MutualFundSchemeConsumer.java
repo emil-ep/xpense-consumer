@@ -9,9 +9,9 @@ import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Component;
-import org.xperia.entities.mf.MutualFundScheme;
 import org.xperia.models.MutualFundSchemeConsumerModel;
 import org.xperia.models.XpenseKafkaTopics;
+import org.xperia.models.entities.mf.MutualFundScheme;
 import org.xperia.service.MutualFundSchemeService;
 import org.xperia.util.TimeUtil;
 
@@ -23,6 +23,7 @@ import java.util.Properties;
 import java.util.concurrent.ExecutorService;
 import java.util.concurrent.Executors;
 
+@Deprecated
 @Component
 public class MutualFundSchemeConsumer {
 
@@ -82,6 +83,7 @@ public class MutualFundSchemeConsumer {
 
     public void shutdown(){
         running = false;
+        this.consumer.close();
         executorService.shutdown();
     }
 }

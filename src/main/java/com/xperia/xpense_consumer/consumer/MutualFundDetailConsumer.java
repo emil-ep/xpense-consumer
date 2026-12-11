@@ -7,19 +7,26 @@ import org.apache.kafka.clients.consumer.KafkaConsumer;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 import org.springframework.web.client.RestTemplate;
-import org.xperia.entities.mf.MutualFundSchemeDetail;
 import org.xperia.models.MutualFundDetailModel;
 import org.xperia.models.XpenseKafkaTopics;
+import org.xperia.models.entities.mf.MutualFundSchemeDetail;
 import org.xperia.service.MutualFundSchemeDetailService;
 import org.xperia.util.MutualFundUtil;
 import org.xperia.util.TimeUtil;
 
 import java.time.Duration;
-import java.util.*;
+
+import java.util.Arrays;
+import java.util.List;
+import java.util.Properties;
+import java.util.Collections;
+import java.util.ArrayList;
+import java.util.Map;
 import java.util.concurrent.Executors;
 import java.util.concurrent.ScheduledExecutorService;
 import java.util.concurrent.TimeUnit;
 
+@Deprecated
 public class MutualFundDetailConsumer implements Runnable{
 
     private final MutualFundSchemeDetailService schemeDetailService;
