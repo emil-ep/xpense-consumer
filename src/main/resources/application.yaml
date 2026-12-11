@@ -22,3 +22,10 @@ kafka:
 mutualFund:
   api:
     url: "https://api.mfapi.in/mf/"
+
+xpense:
+  internal:
+    tracker:
+      url: http://localhost:8085
+      username: service
+      password: service
