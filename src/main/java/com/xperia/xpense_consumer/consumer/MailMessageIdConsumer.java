@@ -17,7 +17,7 @@ import org.xperia.client.GoogleClient;
 import org.xperia.client.InternalClient;
 import org.xperia.kafka.XpenseProducer;
 import org.xperia.models.SharedExpenseModel;
-import org.xperia.models.UserOauthToken;
+import org.xperia.models.consumer.UserOauthTokenConsumerModel;
 import org.xperia.models.XpenseKafkaTopics;
 
 import java.time.Duration;
@@ -76,7 +76,7 @@ public class MailMessageIdConsumer {
                     for (ConsumerRecord<String, String> record : records) {
                         String messageId = record.value();
                         String userId = record.key();
-                        UserOauthToken token = this.internalClient.findUserAuthToken(userId);
+                        UserOauthTokenConsumerModel token = this.internalClient.findUserAuthToken(userId);
                         if (token == null) {
                             LOGGER.debug("Not able to find oauth associated to user : {}", userId);
                             continue;

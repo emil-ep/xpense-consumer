@@ -11,7 +11,7 @@ import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.beans.factory.annotation.Qualifier;
 import org.springframework.stereotype.Component;
 import org.xperia.client.InternalClient;
-import org.xperia.models.Expense;
+import org.xperia.models.consumer.ExpenseConsumerModel;
 import org.xperia.models.SharedExpenseModel;
 import org.xperia.models.XpenseKafkaTopics;
 
@@ -61,7 +61,7 @@ public class MailExpenseConsumer {
                         String messageId = record.key();
                         String json = record.value();
                         SharedExpenseModel model = objectMapper.readValue(json, SharedExpenseModel.class);
-                        List<Expense> savedExpense = this.internalClient.saveExpense(model);
+                        List<ExpenseConsumerModel> savedExpense = this.internalClient.saveExpense(model);
                         if (savedExpense == null || savedExpense.isEmpty()){
                             LOGGER.error("Unable to save expense for message : {}", messageId);
                             continue;
