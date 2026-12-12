@@ -8,7 +8,8 @@ import org.springframework.boot.autoconfigure.SpringBootApplication;
 		"org.xperia.repository",
 		"org.xperia.service",
 		"org.xperia.client",
-		"org.xperia.kafka"
+		"org.xperia.kafka",
+		"org.xperia.models"
 })
 public class XpenseConsumerApplication {
 

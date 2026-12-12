@@ -71,9 +71,6 @@ public class MailExpenseConsumer {
                 }
             } catch (Exception ex) {
                 LOGGER.error("Error while consuming message : {}", ex.getMessage());
-            } finally {
-                LOGGER.info("Shutting down MailExpenseConsumer due to exception. Setting running to false");
-                shutdown();
             }
         });
     }
