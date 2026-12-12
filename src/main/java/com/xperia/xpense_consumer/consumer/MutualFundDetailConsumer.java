@@ -6,6 +6,7 @@ import org.apache.kafka.clients.consumer.ConsumerRecords;
 import org.apache.kafka.clients.consumer.KafkaConsumer;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
+import org.springframework.beans.factory.annotation.Qualifier;
 import org.springframework.web.client.RestTemplate;
 import org.xperia.models.MutualFundDetailModel;
 import org.xperia.models.XpenseKafkaTopics;
@@ -40,7 +41,8 @@ public class MutualFundDetailConsumer implements Runnable{
     private static final long FLUSH_INTERVAL_MS = 20000;
     private String url;
 
-    public MutualFundDetailConsumer(Properties kafkaConsumerProperties, RestTemplate restTemplate,
+    public MutualFundDetailConsumer(@Qualifier("kafkaConsumerProperties") Properties kafkaConsumerProperties,
+                                    RestTemplate restTemplate,
                                     MutualFundSchemeDetailService schemeDetailService, String url){
         this.url = url;
         this.consumer = new KafkaConsumer<>(kafkaConsumerProperties);

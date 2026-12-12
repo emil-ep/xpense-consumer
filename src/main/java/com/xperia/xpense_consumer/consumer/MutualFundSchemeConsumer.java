@@ -8,6 +8,7 @@ import org.apache.kafka.clients.consumer.KafkaConsumer;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.beans.factory.annotation.Qualifier;
 import org.springframework.stereotype.Component;
 import org.xperia.models.MutualFundSchemeConsumerModel;
 import org.xperia.models.XpenseKafkaTopics;
@@ -39,7 +40,7 @@ public class MutualFundSchemeConsumer {
     private final static long BATCH_SIZE = 1000;
 
 
-    public MutualFundSchemeConsumer(Properties kafkaConsumerProperties){
+    public MutualFundSchemeConsumer(@Qualifier("kafkaConsumerProperties") Properties kafkaConsumerProperties){
         this.consumerProperties = kafkaConsumerProperties;
         this.objectMapper = new ObjectMapper();
     }
@@ -75,8 +76,6 @@ public class MutualFundSchemeConsumer {
                 }
             }catch (Exception ex){
                 LOGGER.error("Exception occurred while consuming message ", ex);
-            }finally {
-                shutdown();
             }
         });
     }

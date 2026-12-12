@@ -96,9 +96,6 @@ public class MailMessageIdConsumer {
                 }
             } catch (Exception ex) {
                 LOGGER.error("Error while consuming message : {}", ex.getMessage());
-            } finally {
-                LOGGER.info("Shutting down MailMessageIdConsumer due to exception. Setting running to false");
-                shutdown();
             }
         });
     }
