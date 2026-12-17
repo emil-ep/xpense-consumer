@@ -1,0 +1,17 @@
+spring:
+  datasource:
+    mf:
+      jdbc-url: ${MF_DATASOURCE_URL}
+      username: ${MF_DATASOURCE_USERNAME}
+      password: ${MF_DATASOURCE_PASSWORD}
+
+kafka:
+  bootstrap:
+    server: ${KAFKA_BOOTSTRAP_SERVER}
+
+xpense:
+  internal:
+    tracker:
+      url: ${XPENSE_TRACKER_INTERNAL_URL}
+      username: ${XPENSE_TRACKER_INTERNAL_USERNAME}
+      password: ${XPENSE_TRACKER_INTERNAL_PASSWORD}
