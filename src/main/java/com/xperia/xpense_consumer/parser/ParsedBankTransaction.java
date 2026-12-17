@@ -12,7 +12,8 @@ public record ParsedBankTransaction(
         String vpa,
         String counterparty,
         LocalDate transactionDate,
-        String referenceNumber) {
+        String referenceNumber,
+        String description) {
 
     public enum Direction {
         DEBIT,
