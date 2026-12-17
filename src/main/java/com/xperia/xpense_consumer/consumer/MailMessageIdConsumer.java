@@ -17,7 +17,7 @@ import org.xperia.client.GoogleClient;
 import org.xperia.client.InternalClient;
 import org.xperia.kafka.XpenseProducer;
 import org.xperia.models.SharedExpenseModel;
-import org.xperia.models.consumer.UserOauthTokenConsumerModel;
+import org.xperia.models.SharedOauthTokenModel;
 import org.xperia.models.XpenseKafkaTopics;
 
 import java.time.Duration;
@@ -76,7 +76,7 @@ public class MailMessageIdConsumer {
                     for (ConsumerRecord<String, String> record : records) {
                         String messageId = record.value();
                         String userId = record.key();
-                        UserOauthTokenConsumerModel token = this.internalClient.findUserAuthToken(userId);
+                        SharedOauthTokenModel token = this.internalClient.findUserAuthToken(userId);
                         if (token == null) {
                             LOGGER.debug("Not able to find oauth associated to user : {}", userId);
                             continue;
@@ -103,12 +103,12 @@ public class MailMessageIdConsumer {
     private static SharedExpenseModel getSharedExpenseModel(ParsedBankTransaction transaction, String userId) {
         return new SharedExpenseModel(
                 transaction.transactionDate().toString(),
-                "Empty for now",
+                transaction.description(),
                 transaction.referenceNumber(),
-                transaction.direction() == ParsedBankTransaction.Direction.DEBIT ? transaction.amount().doubleValue() : null,
-                transaction.direction() == ParsedBankTransaction.Direction.CREDIT ? transaction.amount().doubleValue() : null,
+                transaction.direction() == ParsedBankTransaction.Direction.DEBIT ? transaction.amount().doubleValue() : 0.0,
+                transaction.direction() == ParsedBankTransaction.Direction.CREDIT ? transaction.amount().doubleValue() : 0.0,
                 0.0,
-                "test",
+                null, //Check if this can be removed. Our expense tracker doesn't need this it seems
                 userId,
                 transaction.accountLast4()
         );

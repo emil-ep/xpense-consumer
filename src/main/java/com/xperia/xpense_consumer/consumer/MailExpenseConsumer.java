@@ -54,8 +54,8 @@ public class MailExpenseConsumer {
         this.consumer = new KafkaConsumer<>(consumerProperties);
         this.consumer.subscribe(Collections.singleton(XpenseKafkaTopics.MAIL_EXPENSE.getName()));
         this.executorService.submit(() -> {
-            try {
-                while (running) {
+            while(running){
+                try{
                     ConsumerRecords<String, String> records = consumer.poll(Duration.ofMillis(1000));
                     for (ConsumerRecord<String, String> record : records) {
                         String messageId = record.key();
@@ -68,9 +68,9 @@ public class MailExpenseConsumer {
                         }
                         LOGGER.info("Saved expense for the message : {}", messageId);
                     }
+                }catch (Exception ex){
+                    LOGGER.error("Error while consuming message : {}", ex.getMessage());
                 }
-            } catch (Exception ex) {
-                LOGGER.error("Error while consuming message : {}", ex.getMessage());
             }
         });
     }
